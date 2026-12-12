@@ -7,21 +7,25 @@ from netdiag import EXTERNAL, LOG_FILE, NET_SPIKE, ROUTER_SPIKE
 
 MAX_GAP = 5    # seconds between bad samples inside one event
 MIN_BAD = 3    # ignore events with fewer bad samples
+RECENT_SAMPLES = 80  # show only the newest monitoring window
 
 
 def is_bad(value, spike):
-    return value == "LOST" or int(value) > spike
+    try:
+        return value == "LOST" or int(value) > spike
+    except (TypeError, ValueError):
+        return False
 
 
 def classify(row, router_replies):
-    if router_replies and is_bad(row["router"], ROUTER_SPIKE):
+    if router_replies and is_bad(row.get("router"), ROUTER_SPIKE):
         return "LOCAL"
-    bad = [h for h in EXTERNAL if is_bad(row[h], NET_SPIKE)]
+    bad = [h for h in EXTERNAL if is_bad(row.get(h), NET_SPIKE)]
     if len(bad) == len(EXTERNAL):
         return "LINE"
     if bad:
         return "PATH " + bad[0]
-    if row["dns_ok"] == "False":
+    if row.get("dns_ok") == "False":
         return "DNS"
     return None
 
@@ -33,8 +37,13 @@ def find_events(rows):
         kind = classify(row, router_replies)
         if not kind:
             continue
-        when = datetime.fromisoformat(row["time"])
-        if current and (when - current[-1][0]).total_seconds() > MAX_GAP:
+        try:
+            when = datetime.fromisoformat(row["time"])
+        except (KeyError, TypeError, ValueError):
+            continue
+        # A different fault kind is a new incident even when it happens immediately.
+        if current and ((when - current[-1][0]).total_seconds() > MAX_GAP or
+                        kind != current[-1][1]):
             events.append(current)
             current = []
         current.append((when, kind))
@@ -44,8 +53,8 @@ def find_events(rows):
 
 def main():
     try:
-        with open(LOG_FILE, newline="") as f:
-            rows = [r for r in csv.DictReader(f) if r["dns_ok"] is not None]
+        with open(LOG_FILE, newline="", encoding="utf-8-sig") as f:
+            rows = list(csv.DictReader(f))[-RECENT_SAMPLES:]
     except FileNotFoundError:
         print("No log yet. Run netdiag.py first.")
         return

@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>معلومات الشبكة والأجهزة</title>
+    <link rel="stylesheet" href="router.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <div>
+          <div class="eyebrow">NETWORK INVENTORY · READ ONLY</div>
+          <h1>معلومات الراوتر و ONU</h1>
+          <p class="intro">
+            اكتشاف آمن عبر الشبكة المحلية فقط. لا نطلب كلمة مرور ولا نغيّر
+            إعدادات أي جهاز.
+          </p>
+        </div>
+        <a class="back" href="dashboard.html">← العودة للوحة</a>
+      </header>
+      <div class="notice">
+        <i>ⓘ</i>
+        <span>
+          يُكشف اسم الشركة والموديل عبر UPnP إن كان مفعلاً. إذا لم يدعم الجهاز
+          ذلك، ستظهر الشركة المقدّرة من عنوان MAC فقط.
+        </span>
+      </div>
+      <section class="grid">
+        <article class="card">
+          <div class="device-head">
+            <div class="icon">▣</div>
+            <div>
+              <h2>الراوتر</h2>
+              <p class="muted" id="routerSource">جارٍ البحث عن الجهاز…</p>
+            </div>
+          </div>
+          <div class="row">
+            الاسم
+            <b id="routerName">—</b>
+          </div>
+          <div class="row">
+            الشركة
+            <b id="routerMaker">—</b>
+          </div>
+          <div class="row">
+            الموديل
+            <b id="routerModel">—</b>
+          </div>
+          <div class="row">
+            Gateway
+            <b id="gateway">—</b>
+          </div>
+          <div class="row">
+            MAC
+            <b id="routerMac">—</b>
+          </div>
+        </article>
+        <article class="card">
+          <div class="device-head">
+            <div class="icon">⌁</div>
+            <div>
+              <h2>اتصال Wi‑Fi</h2>
+              <p class="muted">من جهاز ويندوز الحالي</p>
+            </div>
+          </div>
+          <div class="row">
+            الإشارة
+            <b id="signal">—</b>
+          </div>
+          <div class="row">
+            القناة
+            <b id="channel">—</b>
+          </div>
+          <div class="row">
+            نوع الراديو
+            <b id="radio">—</b>
+          </div>
+          <div class="row">
+            DNS
+            <b id="dns">—</b>
+          </div>
+        </article>
+        <article class="card wide">
+          <div class="device-head">
+            <div class="icon">◉</div>
+            <div>
+              <h2>ONU</h2>
+              <p class="muted">أدخل IP المحلي للجهاز ثم اضغط اكتشاف</p>
+            </div>
+          </div>
+          <form class="finder" id="onuForm">
+            <input
+              id="onuIp"
+              inputmode="decimal"
+              autocomplete="off"
+              placeholder="مثال: 192.168.1.2"
+            />
+            <button>اكتشاف الـ ONU</button>
+          </form>
+          <p class="result" id="onuResult">
+            لن يُفحص أي جهاز قبل إدخال عنوانه المحلي.
+          </p>
+          <div class="device-extra" id="onuDetails">
+            <div class="row">
+              الشركة
+              <b id="onuMaker">—</b>
+            </div>
+            <div class="row">
+              الموديل
+              <b id="onuModel">—</b>
+            </div>
+            <div class="row">
+              MAC
+              <b id="onuMac">—</b>
+            </div>
+          </div>
+          <p class="permissions">
+            للموديل الدقيق: فعّل UPnP من إعدادات الجهاز أو استخدم حساب
+            <span class="tag">Read-only</span>
+            من لوحة الإدارة. لا تستخدم حساب مدير أو تمنح التطبيق كلمة مرور.
+          </p>
+        </article>
+      </section>
+    </main>
+    <script src="router.js"></script>
+  </body>
+</html>

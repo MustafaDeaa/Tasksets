@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>نوع الراوتر و ONU</title>
+    <link rel="stylesheet" href="devices.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <div>
+          <h1>نوع الراوتر و ONU</h1>
+          <p>صفحة قراءة فقط؛ لا تغيّر إعدادات الشبكة أو كلمات المرور.</p>
+        </div>
+        <a class="back" href="dashboard.html">العودة للوحة</a>
+      </header>
+      <section class="grid">
+        <article class="card">
+          <h2>الراوتر والشبكة</h2>
+          <div class="row">
+            النوع / الموديل
+            <b id="routerModel">—</b>
+          </div>
+          <div class="row">
+            الشركة
+            <b id="routerMaker">—</b>
+          </div>
+          <div class="row">
+            Gateway
+            <b id="gateway">—</b>
+          </div>
+          <div class="row">
+            DNS
+            <b id="dns">—</b>
+          </div>
+          <div class="row">
+            MAC للراوتر
+            <b id="routerMac">—</b>
+          </div>
+          <p class="note" id="routerSource">جارٍ البحث عن الجهاز…</p>
+        </article>
+        <article class="card">
+          <h2>اتصال Wi‑Fi</h2>
+          <div class="row">
+            الإشارة
+            <b id="signal">—</b>
+          </div>
+          <div class="row">
+            القناة
+            <b id="channel">—</b>
+          </div>
+          <div class="row">
+            نوع الراديو
+            <b id="radio">—</b>
+          </div>
+        </article>
+      </section>
+      <section class="card onu">
+        <h2>فحص ONU محلياً</h2>
+        <p class="note">
+          أدخل IP محلياً للـONU، مثل 192.168.1.2. الفحص يتحقق فقط من الوصول إلى
+          منفذ لوحة الويب (80 أو 443).
+        </p>
+        <form id="onuForm">
+          <input
+            id="onuIp"
+            inputmode="decimal"
+            autocomplete="off"
+            placeholder="192.168.1.2"
+          />
+          <button>فحص الـONU</button>
+        </form>
+        <div class="result" id="onuResult">لم يُفحص جهاز ONU بعد.</div>
+        <div class="device-extra" id="onuDetails">
+          <div class="row">
+            الشركة
+            <b id="onuMaker">—</b>
+          </div>
+          <div class="row">
+            الموديل
+            <b id="onuModel">—</b>
+          </div>
+          <div class="row">
+            MAC
+            <b id="onuMac">—</b>
+          </div>
+        </div>
+      </section>
+    </main>
+    <script src="devices.js"></script>
+  </body>
+</html>

@@ -18,17 +18,42 @@
 | `report.py` | يعرض أوقات المشاكل ومدتها ونوعها |
 | `chart.py` | يسوي رسم بياني `report.html` |
 | `loadtest.py` | يقيس البنك والضياع وقت التحميل والرفع |
+| `dashboard.py` | لوحة ويب محلية مباشرة مع بدء/إيقاف المراقبة ومعلومات الأجهزة |
+| `dashboard.html` / `dashboard.css` / `dashboard.js` | واجهة اللوحة وتنسيقها وسلوكها |
+| `router.html` / `router.css` / `router.js` | صفحة معلومات الراوتر و`ONU` |
+| `devices.html` / `devices.css` / `devices.js` | صفحة مختصرة لنوع الراوتر وفحص `ONU` |
 
 خلي الملفات كلها بنفس المجلد، وشغلها من داخله.
 
+صفحتا `router.html` و`devices.html` تحاولان كشف موديل الراوتر عبر UPnP أولاً، ثم عبر صفحة الراوتر العامة (بدون تسجيل دخول)؛ وإذا فشل الاثنان تظهر الشركة المقدّرة من عنوان MAC فقط.
+
 ## الاستخدام
 
-```bash
-python netdiag.py    # المراقبة، توقفها بـ Ctrl+C
-python report.py     # تقرير المشاكل
-python chart.py      # الرسم البياني
-python loadtest.py   # فحص وقت الضغط
+```powershell
+.\run.ps1 monitor             # المراقبة، توقفها بـ Ctrl+C
+.\run.ps1 monitor -Samples 30 # 30 قراءة ثم يتوقف
+.\run.ps1 report              # تقرير المشاكل
+.\run.ps1 chart               # الرسم البياني التفاعلي
+.\run.ps1 loadtest            # فحص وقت الضغط
+.\run.ps1 dashboard           # اللوحة المباشرة على http://127.0.0.1:8765
 ```
+
+لا يحتاج المشروع مكتبات خارجية. إذا ظهر أن `python` غير معروف، لا تستعمله؛ الملف `run.ps1` يستعمل Python Launcher (`py -3`) الموجود في ويندوز.
+
+### خيارات مفيدة
+
+```powershell
+py -3 netdiag.py --samples 60 --interval 1.5
+py -3 netdiag.py --log my_network.csv
+```
+
+### التحقق من الكود
+
+```powershell
+py -3 -m unittest -v
+```
+
+الاختبارات تغطي حساب الفقدان، تشخيص المشكلة المحلية، وفصل الحوادث المتتالية ذات الأسباب المختلفة.
 
 **تنبيه:** `loadtest.py` يصرف من الباقة (ممكن أكثر من 150MB بالفحص الواحد، حسب السرعة).
 

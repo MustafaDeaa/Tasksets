@@ -1,5 +1,6 @@
 """netdiag - finds where lag/drops come from (Windows). Stop with Ctrl+C."""
 import csv
+import argparse
 import os
 import re
 import socket
@@ -66,6 +67,8 @@ def wifi_info():
 
 
 def stats(values, spike):
+    if not values:
+        return {"avg": 0, "jitter": 0, "loss": 0, "bad": 0}
     ok = [v for v in values if v is not None]
     jumps = [abs(a - b) for a, b in zip(ok, ok[1:])]
     return {
@@ -95,7 +98,18 @@ def diagnose(router, nets, dns_results):
     return "OK: no clear problem"
 
 
+def parse_args():
+    parser = argparse.ArgumentParser(description="Monitor router, internet paths, and DNS.")
+    parser.add_argument("--samples", type=int, default=0,
+                        help="Stop after this many samples (0 = run until Ctrl+C).")
+    parser.add_argument("--interval", type=float, default=1.0,
+                        help="Seconds between samples (default: 1).")
+    parser.add_argument("--log", default=LOG_FILE, help="CSV file to append to.")
+    return parser.parse_args()
+
+
 def main():
+    args = parse_args()
     gateway, dns_server = find_gateway_and_dns()
     if not gateway:
         print("No gateway found. Are you connected?")
@@ -105,9 +119,9 @@ def main():
 
     history = {h: [] for h in hosts}
     dns_history = []
-    new_file = not os.path.exists(LOG_FILE)
+    new_file = not os.path.exists(args.log) or os.path.getsize(args.log) == 0
 
-    with open(LOG_FILE, "a", newline="") as f, ThreadPoolExecutor(len(hosts)) as pool:
+    with open(args.log, "a", newline="", encoding="utf-8") as f, ThreadPoolExecutor(len(hosts)) as pool:
         log = csv.writer(f)
         if new_file:
             log.writerow(["time", "router"] + EXTERNAL + ["dns_ok"])
@@ -138,7 +152,10 @@ def main():
                                     dns_history[-6:])
                     print(f"--- {verdict}\n")
 
-                time.sleep(max(0, 1 - (time.time() - started)))
+                if args.samples and count >= args.samples:
+                    break
+
+                time.sleep(max(0, args.interval - (time.time() - started)))
         except KeyboardInterrupt:
             pass
 
@@ -151,7 +168,7 @@ def main():
         print(f"{name:10} avg={s['avg']:.0f}ms jitter={s['jitter']:.0f}ms loss={s['loss']:.1f}%")
     print(diagnose(history[gateway][:size],
                 {h: history[h][:size] for h in EXTERNAL}, dns_history))
-    print(f"Full log: {os.path.abspath(LOG_FILE)}")
+    print(f"Full log: {os.path.abspath(args.log)}")
 
 
 if __name__ == "__main__":

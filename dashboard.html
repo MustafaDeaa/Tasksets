@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>مراقب الشبكة | NetDiag</title>
+    <link rel="stylesheet" href="dashboard.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <div>
+          <h1>مراقب الشبكة</h1>
+          <p class="sub">المراقبة والتقرير والرسم في صفحة واحدة</p>
+        </div>
+        <div class="controls">
+          <a href="router.html">معلومات الأجهزة</a>
+          <span class="live" id="monitorState">المراقبة متوقفة</span>
+          <button onclick="monitor('start')">بدء المراقبة</button>
+          <button onclick="monitor('stop')">إيقاف</button>
+        </div>
+      </header>
+      <section class="verdict">
+        <small>التشخيص الحالي</small>
+        <strong id="verdict">جارٍ قراءة سجل الشبكة…</strong>
+      </section>
+      <section class="grid">
+        <article class="card">
+          <small>الراوتر · الآن</small>
+          <div class="value good" id="routerNow">—</div>
+        </article>
+        <article class="card">
+          <small>Google 8.8.8.8 · الآن</small>
+          <div class="value good" id="googleNow">—</div>
+        </article>
+        <article class="card">
+          <small>Cloudflare 1.1.1.1 · الآن</small>
+          <div class="value good" id="cloudflareNow">—</div>
+        </article>
+        <article class="card">
+          <small>DNS · الآن</small>
+          <div class="value" id="dnsNow">—</div>
+        </article>
+      </section>
+      <section class="grid">
+        <article class="card">
+          <small>عدد القياسات</small>
+          <div class="value" id="samples">—</div>
+        </article>
+        <article class="card">
+          <small>الراوتر · متوسط التأخير</small>
+          <div class="value good" id="routerAvg">—</div>
+        </article>
+        <article class="card">
+          <small>أعلى فقدان للحزم</small>
+          <div class="value" id="loss">—</div>
+        </article>
+        <article class="card">
+          <small>آخر قياس</small>
+          <div class="value" id="latest">—</div>
+        </article>
+      </section>
+      <section class="layout">
+        <article class="panel">
+          <h2>آخر 80 قياساً — تأخير الإنترنت</h2>
+          <div id="chart"></div>
+          <div class="legend">
+            <span>
+              <i class="dot" style="background: #55dca9"></i>
+              طبيعي
+            </span>
+            <span>
+              <i class="dot" style="background: #ffc861"></i>
+              بطيء
+            </span>
+            <span>
+              <i class="dot" style="background: #ff7171"></i>
+              فقدان
+            </span>
+          </div>
+        </article>
+        <article class="panel">
+          <h2>فترات المشاكل</h2>
+          <div id="events"></div>
+        </article>
+      </section>
+      <section class="panel" style="margin-top: 20px">
+        <h2>آخر القراءات</h2>
+        <div style="overflow: auto">
+          <table>
+            <thead>
+              <tr>
+                <th>الوقت</th>
+                <th>الراوتر</th>
+                <th>8.8.8.8</th>
+                <th>1.1.1.1</th>
+                <th>DNS</th>
+              </tr>
+            </thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+        <p class="foot" id="range"></p>
+      </section>
+    </main>
+    <script src="dashboard.js"></script>
+  </body>
+</html>
